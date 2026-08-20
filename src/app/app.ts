@@ -51,4 +51,11 @@ export class App implements OnInit {
         this.newDoctor = { firstName: '', lastName: '', specialty: '' };
       });
   }
+  delete(id: any) {
+    // Virgülden sonraki kısımda Angular'a "Gelen cevabı JSON değil, düz metin (text) olarak oku" diyoruz
+    this.http.delete('http://localhost:8080/api/doctors/' + id, { responseType: 'text' })
+      .subscribe(() => {
+        this.getDoctors();
+      });
+  }
 }

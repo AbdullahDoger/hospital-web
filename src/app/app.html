@@ -1,6 +1,6 @@
 <div class="container mt-5">
 
-  <!-- YENİ EKLENEN FORM BÖLÜMÜ -->
+
   <div class="card shadow-sm border-0 mb-4">
     <div class="card-body">
       <h5 class="card-title text-primary mb-3">Yeni Doktor Kaydı</h5>
@@ -21,7 +21,7 @@
     </div>
   </div>
 
-  <!-- MEVCUT TABLO BÖLÜMÜ -->
+
   <div class="card shadow-lg border-0">
     <div class="card-header bg-primary text-white text-center py-3">
       <h2 class="mb-0">Hastane Randevu Sistemi</h2>
@@ -35,6 +35,7 @@
           <th>#</th>
           <th>Ad Soyad</th>
           <th>Uzmanlık Alanı</th>
+          <th class="text-end">İşlem</th>
         </tr>
         </thead>
         <tbody>
@@ -43,6 +44,9 @@
               <td>{{ doctor.id }}</td>
               <td><strong>{{ doctor.firstName }} {{ doctor.lastName }}</strong></td>
               <td><span class="badge bg-success fs-6">{{ doctor.specialty }}</span></td>
+              <td class="text-end">
+                <button class="btn btn-danger btn-sm" (click)="delete(doctor.id)">Sil</button>
+              </td>
             </tr>
           }
         </tbody>
