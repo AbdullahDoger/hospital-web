@@ -1,14 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-
-
-export interface Doctor {
-  id?: number;
-  firstName: string;
-  lastName: string;
-  specialty: string;
-}
+import { DoctorService } from './doctor.service';
+import { Doctor } from './doctor.model';
 
 @Component({
   selector: 'app-root',
@@ -17,45 +10,35 @@ export interface Doctor {
   templateUrl: './app.html'
 })
 export class App implements OnInit {
-
-
   doctors: Doctor[] = [];
+  newDoctor: Doctor = { firstName: '', lastName: '', specialty: '' };
 
-
-  newDoctor: Doctor = {
-    firstName: '',
-    lastName: '',
-    specialty: ''
-  };
-
-  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private doctorService: DoctorService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
-    this.getDoctors();
+    this.loadDoctors();
   }
 
-  getDoctors() {
-    this.http.get<Doctor[]>('http://localhost:8080/api/doctors')
-      .subscribe((response) => {
-        this.doctors = response;
-        this.cdr.detectChanges();
-      });
+  loadDoctors() {
+    this.doctorService.getDoctors().subscribe((response) => {
+      this.doctors = response;
+      this.cdr.detectChanges();
+    });
   }
 
   save() {
-    console.log("Payload:", this.newDoctor);
-
-    this.http.post('http://localhost:8080/api/doctors', this.newDoctor)
-      .subscribe(() => {
-        this.getDoctors();
-        this.newDoctor = { firstName: '', lastName: '', specialty: '' };
-      });
+    this.doctorService.addDoctor(this.newDoctor).subscribe(() => {
+      this.loadDoctors();
+      this.newDoctor = { firstName: '', lastName: '', specialty: '' };
+    });
   }
+
   delete(id: any) {
-    // Virgülden sonraki kısımda Angular'a "Gelen cevabı JSON değil, düz metin (text) olarak oku" diyoruz
-    this.http.delete('http://localhost:8080/api/doctors/' + id, { responseType: 'text' })
-      .subscribe(() => {
-        this.getDoctors();
-      });
+    this.doctorService.deleteDoctor(id).subscribe(() => {
+      this.loadDoctors();
+    });
   }
 }
