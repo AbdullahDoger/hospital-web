@@ -1,44 +1,14 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { DoctorService } from './doctor.service';
-import { Doctor } from './doctor.model';
+import { DoctorList } from './components/doctor-list/doctor-list';
+import { DoctorAdd } from './components/doctor-add/doctor-add';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule],
-  templateUrl: './app.html'
+  imports: [DoctorList,DoctorAdd],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
 })
-export class App implements OnInit {
-  doctors: Doctor[] = [];
-  newDoctor: Doctor = { firstName: '', lastName: '', specialty: '' };
+export class App {
 
-  constructor(
-    private doctorService: DoctorService,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-  ngOnInit() {
-    this.loadDoctors();
-  }
-
-  loadDoctors() {
-    this.doctorService.getDoctors().subscribe((response) => {
-      this.doctors = response;
-      this.cdr.detectChanges();
-    });
-  }
-
-  save() {
-    this.doctorService.addDoctor(this.newDoctor).subscribe(() => {
-      this.loadDoctors();
-      this.newDoctor = { firstName: '', lastName: '', specialty: '' };
-    });
-  }
-
-  delete(id: any) {
-    this.doctorService.deleteDoctor(id).subscribe(() => {
-      this.loadDoctors();
-    });
-  }
 }

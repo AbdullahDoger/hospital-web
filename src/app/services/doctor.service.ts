@@ -1,13 +1,21 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { Doctor } from './doctor.model';
+import { Observable,Subject } from 'rxjs';
+import { Doctor } from '../models/doctor.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DoctorService {
   private apiUrl = 'http://localhost:8080/api/doctors';
+
+  private doctorAddedSource = new Subject<void>();
+
+  doctorAdded$ = this.doctorAddedSource.asObservable();
+
+  notifyDoctorAdded() {
+    this.doctorAddedSource.next();
+  }
 
   constructor(private http: HttpClient) {}
 
