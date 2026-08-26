@@ -1,0 +1,19 @@
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body">
+    <h5 class="card-title text-primary mb-3">Yeni Hasta Kaydı</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Hastanın Adı" [(ngModel)]="newPatient.firstName">
+      </div>
+      <div class="col-md-4">
+        <input type="text" class="form-control" placeholder="Hastanın Soyadı" [(ngModel)]="newPatient.lastName">
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="Hastanın ss no'su" [(ngModel)]="newPatient.ssNo">
+      </div>
+      <div class="col-md-1">
+        <button class="btn btn-success w-100" (click)="save()">Ekle</button>
+      </div>
+    </div>
+  </div>
+</div>

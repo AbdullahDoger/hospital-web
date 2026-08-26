@@ -1,0 +1,22 @@
+<table class="table table-hover table-striped border">
+  <thead class="table-light">
+  <tr>
+    <th>#</th>
+    <th>Ad Soyad</th>
+    <th>ssNo</th>
+    <th class="text-end">İşlem</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (patient of patients; track patient.id) {
+      <tr>
+        <td>{{ patient.id }}</td>
+        <td><strong>{{ patient.firstName }} {{ patient.lastName }}</strong></td>
+        <td><span class="badge bg-success fs-6">{{ patient.ssNo}}</span></td>
+        <td class="text-end">
+          <button class="btn btn-danger btn-sm" (click)="delete(patient.id)">Sil</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
