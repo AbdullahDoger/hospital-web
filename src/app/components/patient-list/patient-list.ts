@@ -1,9 +1,12 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Patient } from '../../models/patient.model';
 import {PatientService} from '../../services/patient.service';
+import {RouterLink} from '@angular/router';
 @Component({
   standalone:true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   selector: 'app-patient-list',
   styleUrl: './patient-list.css',
   templateUrl: './patient-list.html',
