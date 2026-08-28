@@ -10,11 +10,11 @@ import {AppointmentAdd} from './components/appointment-add/appointment-add';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'home', component: Home },
-  { path: 'doctor-list', component: DoctorList},
-  { path: 'patient-list', component: PatientList},
-  { path: 'doctor-add', component: DoctorAdd},
-  { path:'patient-add', component:PatientAdd},
-  { path: 'appointment-list', component:AppointmentList},
-  {path: 'appointment-add', component:AppointmentAdd}
+  { path: 'doctor/list', component: DoctorList},
+  { path: 'patient/list', component: PatientList},
+  { path: 'doctor/add', component: DoctorAdd},
+  { path:'patient/add', component:PatientAdd},
+  { path: 'appointment/list', component:AppointmentList},
+  {path: 'appointment/add', component:AppointmentAdd}
 
 ];

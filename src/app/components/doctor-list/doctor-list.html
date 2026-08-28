@@ -1,22 +1,32 @@
-<table class="table table-hover table-striped border">
-  <thead class="table-light">
-  <tr>><button routerLink="/doctor-add" class="btn btn-success btn-lg">EKLE</button>
-    <th>#</th>
-    <th>Ad Soyad</th>
-    <th>Uzmanlık Alanı</th>
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Doktor Listesi</h3>
+    <button routerLink="/home" class="btn btn-success">Anasayfa</button>
+    <button routerLink="/home" class="btn btn-success">Geri dön</button>
+    <button routerLink="/doctor/add" class="btn btn-success">EKLE</button>
+  </div>
 
-  </tr>
-  </thead>
-  <tbody>
-    @for (doctor of doctors; track doctor.id) {
-      <tr>
-        <td>{{ doctor.id }}</td>
-        <td><strong>{{ doctor.firstName }} {{ doctor.lastName }}</strong></td>
-        <td><span class="badge bg-success fs-6">{{ doctor.specialty }}</span></td>
-        <td class="text-end">
-          <button class="btn btn-danger btn-sm" (click)="delete(doctor.id)">Sil</button>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>
+  <table class="table table-hover table-striped border">
+    <thead class="table-light">
+    <tr>
+      <th>#</th>
+      <th>Ad Soyad</th>
+      <th>Uzmanlık Alanı</th>
+      <th class="text-end">İşlem</th>   "
+
+    </tr>
+    </thead>
+    <tbody>
+      @for (doctor of doctors; track doctor.id) {
+        <tr>
+          <td>{{ doctor.id }}</td>
+          <td><strong>{{ doctor.firstName }} {{ doctor.lastName }}</strong></td>
+          <td><span class="badge bg-success fs-6">{{ doctor.specialty }}</span></td>
+          <td class="text-end">
+            <button class="btn btn-danger btn-sm" (click)="delete(doctor.id)">Sil</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PatientService } from '../../services/patient.service';
 import { Patient } from '../../models/patient.model';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-patient-add',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
 
   styleUrl: './patient-add.css',
   templateUrl: './patient-add.html',
